@@ -28,7 +28,7 @@ public class Conexion extends Thread {
                 String[] separacion = recepcion.trim().split("\\s+");
                 String operacion = separacion[0];
 
-                if (operacion.equalsIgnoreCase("SUMA") || operacion.equalsIgnoreCase("RESTA") || operacion.equalsIgnoreCase("MULT")) {
+                if (operacion.equalsIgnoreCase("SUMA") || operacion.equalsIgnoreCase("RESTA") || operacion.equalsIgnoreCase("MULT") || operacion.equalsIgnoreCase("DIV")) {
                     if (separacion.length == 3) {
                         try {
                             n1 = Integer.parseInt(separacion[1]);
@@ -45,6 +45,10 @@ public class Conexion extends Thread {
 
                             else if (operacion.equalsIgnoreCase("MULT")) {
                                 resultado = n1 * n2;
+                            }
+
+                            else if (operacion.equalsIgnoreCase("DIV")) {
+                                resultado = n1 / n2;
                             }
 
                             salida.println(operacion + "    " + resultado);
