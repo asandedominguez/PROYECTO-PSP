@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.net.Socket;
 
 public class Conexion extends Thread {
-    public Socket clientes;
+    private final Socket clientes;
 
     public Conexion(Socket clientes) {
         this.clientes = clientes;
@@ -16,9 +16,6 @@ public class Conexion extends Thread {
             BufferedReader entrada = new BufferedReader(new InputStreamReader(clientes.getInputStream()));
             PrintWriter salida = new PrintWriter(clientes.getOutputStream(), true);
 
-            boolean existe = false;
-            String operacion = "";
-
             while (true) {
                 String recepcion = entrada.readLine();
                 if (recepcion == null) {
@@ -28,37 +25,42 @@ public class Conexion extends Thread {
                 int n1 = 0;
                 int n2 = 0;
                 int suma = 0;
+                int resta = 0;
 
-                if (!existe) {
-                    String[] separacion = recepcion.trim().split("\\s+");
-                    if (separacion[0].equalsIgnoreCase("SUMA")) {
-                        if (separacion.length == 3) {
-                            try {
-                                operacion = separacion[0].trim();
 
-                                n1 = Integer.parseInt(separacion[1]);
-                                n2 = Integer.parseInt(separacion[2]);
+                String[] separacion = recepcion.trim().split("\\s+");
+                String operacion = separacion[0];
 
-                                suma = n1 + n2;
+                if (operacion.equalsIgnoreCase("SUMA") || operacion.equalsIgnoreCase("RESTA")) {
+                    if (separacion.length == 3) {
+                        try {
+                            n1 = Integer.parseInt(separacion[1]);
+                            n2 = Integer.parseInt(separacion[2]);
+                            int resultado = 0;
 
-                                existe = true;
-                                salida.println(operacion + "    " + suma);
-
-                            } catch (Exception i) {
-                                System.out.println(i.getMessage());
+                            if (operacion.equalsIgnoreCase("SUMA")){
+                                resultado = n1 + n2;
                             }
 
-                        } else {
-                            salida.println("Formato invalido");
-                        }
-                    } else {
-                        salida.println("Introduce un operador valido");
-                    }
+                            else if (operacion.equalsIgnoreCase("RESTA")) {
+                                resultado = n1-n2;
+                            }
 
-                    continue;
+                            salida.println(operacion + "    " + resultado);
+
+                        } catch (Exception i) {
+                            salida.println(i.getMessage());
+                        }
+
+                    } else {
+                        salida.println("Formato invalido");
+                    }
+                }
+
+                else {
+                    salida.println("Operador invalido");
                 }
             }
-
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
