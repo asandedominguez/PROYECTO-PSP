@@ -48,6 +48,10 @@ public class Conexion extends Thread {
                             }
 
                             else if (operacion.equalsIgnoreCase("DIV")) {
+                                if (n2 == 0) {
+                                    salida.println("No se puede dividir entre 0");
+                                    continue;
+                                }
                                 resultado = n1 / n2;
                             }
 
