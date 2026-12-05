@@ -16,6 +16,15 @@ public class Cliente {
                 String calculo = scanner.nextLine();
 
                 try {
+                    salida.println(calculo);
+
+                    String valor = entrada.readLine();
+
+                    if (valor == null) {
+                        break;
+                    }
+
+                    System.out.println(valor);
 
                 } catch (Exception e) {
                     System.out.println(e.getMessage());
