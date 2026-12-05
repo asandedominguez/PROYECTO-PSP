@@ -30,22 +30,31 @@ public class Conexion extends Thread {
                 int suma = 0;
 
                 if (!existe) {
-                    String[] separacion = recepcion.trim().split(" " + 4);
+                    String[] separacion = recepcion.trim().split("\\s+");
                     if (recepcion.trim().startsWith("SUMA")) {
-                        operacion = separacion[1].trim();
+                        if (separacion.length == 3) {
+                            try {
+                                operacion = separacion[0].trim();
 
-                        n1 = Integer.parseInt(separacion[2]);
-                        n2 = Integer.parseInt(separacion[4]);
+                                n1 = Integer.parseInt(separacion[1]);
+                                n2 = Integer.parseInt(separacion[2]);
 
-                        suma = n1 + n2;
+                                suma = n1 + n2;
 
-                        existe = true;
-                        salida.println(operacion + "    " + suma);
-                    }
+                                existe = true;
+                                salida.println(operacion + "    " + suma);
 
-                    else {
+                            } catch (Exception i) {
+                                System.out.println(i.getMessage());
+                            }
+
+                        } else {
+                            salida.println("Formato invalido");
+                        }
+                    } else {
                         salida.println("Introduce un operador valido");
                     }
+
                     continue;
                 }
             }
