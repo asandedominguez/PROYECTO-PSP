@@ -31,7 +31,7 @@ public class Conexion extends Thread {
 
                 if (!existe) {
                     String[] separacion = recepcion.trim().split("\\s+");
-                    if (recepcion.trim().startsWith("SUMA")) {
+                    if (separacion[0].equalsIgnoreCase("SUMA")) {
                         if (separacion.length == 3) {
                             try {
                                 operacion = separacion[0].trim();
