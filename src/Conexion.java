@@ -28,6 +28,11 @@ public class Conexion extends Thread {
                 String[] separacion = recepcion.trim().split("\\s+");
                 String operacion = separacion[0];
 
+                if (operacion.equalsIgnoreCase("ADIOS")) {
+                    salida.println("¡Hasta la proxima!");
+                    break;
+                }
+
                 if (operacion.equalsIgnoreCase("SUMA") || operacion.equalsIgnoreCase("RESTA") || operacion.equalsIgnoreCase("MULT") || operacion.equalsIgnoreCase("DIV")) {
                     if (separacion.length == 3) {
                         try {
