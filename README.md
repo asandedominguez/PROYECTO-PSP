@@ -10,4 +10,5 @@ Me he apoyado en la IA "Gemini" para realizar este proyecto. En ningún momento 
 
 3 -> Análisis de estructuras. En el desarrollo temprano del código le consulté si las estructuras a nivel más básico sin lógica real (conexión del servidor con ServerSocket sin condiciones / conexión del cliente con Socket) eran correctas. PROMPT: "Estoy desarrollando la conexión de un cliente con un servidor, tengo el siguiente bloque de conexión básico... ¿Tengo que realizar alguna modificación o está listo para implementar lógica?".
 
+4 -> Optimización de código. Al terminar bloques de lógica, lo utilicé para detectar posibles elementos sobrantes (PROMPT): "Tengo el siguiente bloque de código:... Dame ideas, sin darme código, de elementos que podría utilizar para tener una mayor limpieza y simplicidad en la lógica de ejecución."
 En base al resultado que me dio pude corregir las líneas de código que sobraban y dejar todo más limpio y óptimo.
